@@ -153,6 +153,7 @@ OpenCore 默认**不显示启动菜单**，开机和原来一样直接进 Window
      2. 改选 `ISK.esl`（格式选 **EFI Signature List**）；
      3. 部分 BIOS（如 Insyde）只能“登记 EFI 文件”：选 **Enroll Signature / Enroll EFI Image / Add hash** 之类的项，直接选 EFI 分区里的 `EFI\OC\OpenCore.efi`。这种方式登记的是文件哈希，以后更新或重新签名后要再登记一次。
    - 各品牌 BIOS 菜单名称不同；**找不到添加证书的选项，说明这台电脑不支持安全启动模式**，保持安全启动关闭使用即可。
+   - **已确认不支持**：HP 暗影精灵 / OMEN 系列。BIOS 拒绝向 db 添加任何自定义内容（`ISK.cer`、PE/COFF 哈希、Enroll Efi Image 均显示 Failed，且没有 EFI Signature List 选项），请保持安全启动关闭使用，补丁本身可正常生效（[#1](../../issues/1)）。
    > ⚠️ **只能选 Append / 追加**。选 Set / Update / Delete 会覆盖微软证书，导致 Windows 无法启动。
    > 如果 Key Management 里显示没有任何密钥（Setup Mode），先选 **Install Default Secure Boot Keys** 再追加。
 5. **Secure Boot Control → Enabled**，F10 保存重启。
